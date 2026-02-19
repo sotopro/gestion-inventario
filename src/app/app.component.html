@@ -1,0 +1,76 @@
+<div class="container">
+  <app-user-list></app-user-list>
+  <h1>📦 Gestión de Inventario</h1>
+  <div class="form-section">
+    <h2>Agregar Producto</h2>
+    <div class="form-row">
+      <input
+        type="text"
+        placeholder="Nombre del producto"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+      />
+      <input
+        type="number"
+        placeholder="Precio"
+        [ngModel]="price()"
+        (ngModelChange)="price.set($event)"
+      />
+      <input
+        type="number"
+        placeholder="Stock"
+        [ngModel]="stock()"
+        (ngModelChange)="stock.set($event)"
+      />
+      <button class="btn-add" (click)="addProduct()">+ Agregar</button>
+    </div>
+  </div>
+  <div class="list-section">
+    <h2>
+      Inventario Actual ({{ totalProducts() }} productos - {{ stockTotal() }} en
+      stock)
+    </h2>
+    @if (products().length === 0) {
+      <p class="empty-message">No hay productos en el inventario.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track product.id) {
+            <tr>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.price }}</td>
+              <td>
+                <span [class]="product.stock < 5 ? 'low-stock' : 'stock'">{{
+                  product.stock
+                }}</span>
+              </td>
+              <td>
+                <button class="btn-delete" (click)="deleteProduct(product.id)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+    <div class="dashbord-grid">
+      @for (server of servers(); track server.ip) {
+        <app-server-card
+          [server]="server"
+          (onChangeServerStatus)="onUpdateServer(server, $event)"
+        />
+      }
+    </div>
+  </div>
+</div>

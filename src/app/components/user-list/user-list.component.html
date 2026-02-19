@@ -1,0 +1,16 @@
+<div class="user-list">
+  <h2>User List</h2>
+  <p>Total Users: {{ totalUsers() }}</p>
+  <p>Users with Website: {{ userWithWebs() }}</p>
+
+  <ul>
+    @for (user of users(); track user.id) {
+      <li>
+        {{ user.name }}
+        <small>{{ user.website }} | {{ user.email }}</small>
+      </li>
+    } @empty {
+      <li>No users available</li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,13 @@
+<div class="card" [class.offline]="!server().online">
+  <h3>{{ server().name }}</h3>
+  <p>IP: {{ server().ip }}</p>
+  <span class="badge">{{ server().online ? "Online" : "Offline" }}</span>
+  <div class="actions">
+    <button (click)="onServerStatusChange(false)" [disabled]="!server().online">
+      Apagar
+    </button>
+    <button (click)="onServerStatusChange(true)" [disabled]="server().online">
+      Encender
+    </button>
+  </div>
+</div>
